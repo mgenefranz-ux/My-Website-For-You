@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A website for you!</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;60&display=swap" rel="stylesheet">
+<style>
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+/* LOADING SCREEN */
+#loader {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd6e8, #ffeaf4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 9999;
+    transition: opacity 0.8s ease;
+}
+
+.loader-text {
+    font-size: 24px;
+    color: #6b3e4e;
+    margin-top: 10px;
+}
+
+.cookie {
+    font-size: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* MAIN CONTENT */
+#main {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    background: url('https://scontent.xx.fbcdn.net/v/t1.15752-9/671977798_2120054488752292_3010157032474369489_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=fc17b8&efg=eyJxZV9ncm91cHMiOlsiaWdkX2Jlc3RfZWZmb3J0X2ltYWdlOmNvbnRyb2wiXX0%3D&_nc_ohc=1j41tNlx5e0Q7kNvwEMYpIl&_nc_oc=AdqSDOgsYBJUFqhl15s2laqnQhMXgi0czANDdPF_ara5uH9LZ1W06_gCMxSHTTXbjrwwYPXqIVEMVFea6nwNlqXj&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&_nc_ss=7a32e&oh=03_Q7cD5AGXJ3pN30lECtkUWyJF8cXbhVPLpxobUYKrrwwOcl1oAA&oe=6A0ECBBC') no-repeat center center/cover;
+    position: relative;
+    transition: background 1s ease;
+}
+
+/* BLUR OVERLAY */
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(6px);
+    background: rgba(0,0,0,0.3);
+}
+
+/* LOCK */
+.lock-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 2;
+    transition: opacity 0.8s ease;
+}
+
+.heart-lock {
+    font-size: 80px;
+    color: #A58BFF;
+    margin-bottom: 15px;
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+input {
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px;
+    background: #8100D1;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 10px #C780FA, 0 0 20px #C780FA;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    box-shadow: 0 0 15px #C780FA, 0 0 30px #C780FA;
+}
+
+#message {
+    margin-top: 10px;
+    color: white;
+}
+
+/* HINT TEXT */
+#hint {
+    margin-top: 15px;
+    color: white;
+    font-size: 14px;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+/* --- RENAMED TO "jo" --- */
+.jo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 2;
+    display: none;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.envelope {
+    font-size: 80px;
+    margin-bottom: 15px;
+}
+
+.jo-content {
+    display: none;
+    margin-top: 20px;
+    background: rgba(255,255,255,0.95);
+    color: #000000;
+    padding: 35px;
+    border-radius: 15px;
+    max-width: 500px;
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+#nextBtn {
+    margin-top: 20px;
+    display: none;
+}
+
+/* PAGE 2 STYLES */
+#page2 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 3;
+    display: none;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.page2-content {
+    background: rgba(255,255,255,0.95);
+    color: #000000;
+    padding: 35px;
+    border-radius: 15px;
+    max-width: 500px;
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* CLOSE BUTTON */
+#closeBtn {
+    margin-top: 25px;
+    background: #8100D1;
+    box-shadow: 0 0 10px #888, 0 0 20px #aaa;
+}
+
+#closeBtn:hover {
+    box-shadow: 0 0 15px #ccc, 0 0 30px #eee;
+}
+
+
+/* --- FLOATING THINGS SECTION --- */
+#favorites {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    display: none;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    background: #9929EA; /* Soft Purple */
+    z-index: 10;
+}
+
+.floating-title {
+    text-align: center;
+    color: white;
+    font-size: 30px;
+    margin-top: 60px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+}
+
+/* FLOATING ITEMS - UPDATED COLORS */
+.float-item {
+    position: absolute;
+    background: #8100D1; /* Dark Purple */
+    color: #FFFFFF; /* White Text */
+    padding: 20px 25px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Different positions and delays */
+.item1 { top: 15%; left: 10%; animation-delay: 0s; }
+.item2 { top: 25%; right: 15%; animation-delay: 0.5s; }
+.item3 { top: 60%; left: 5%; animation-delay: 1s; }
+.item4 { top: 70%; right: 10%; animation-delay: 1.5s; }
+.item5 { top: 40%; left: 50%; transform: translateX(-50%); animation-delay: 2s; }
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+.music-container {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    z-index: 100;
+}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loader">
+    <div class="cookie">💜</div>
+    <div class="loader-text">Preparing a website for you...</div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+    <div class="overlay"></div>
+
+    <!-- LOCK SCREEN -->
+    <div class="lock-container" id="lockScreen">
+        <div class="heart-lock">❤</div>
+        <input type="password" id="password" placeholder="enter password..." />
+        <br>
+        <button onclick="unlock()">unlock</button>
+        <p id="message"></p>
+        <p id="hint">(hint: The birthday of your dog)</p>
+    </div>
+
+    <!-- LETTER SCREEN (RENAMED TO "jo") -->
+    <div class="jo" id="letterScreen">
+        <div class="envelope">💌</div>
+        <button onclick="openLetter()">open</button>
+
+        <div class="jo-content" id="letterContent">
+            <p>
+                To my dearest, Jo.
+                <br><br>
+                I know we haven't been seeing each other as much as i promised to but i'll still find ways to give you gift because if there's a will — there's a way and when you read this you'll be reminded that i'm loving you always — and in all-ways. At times when i lack — i hope you can find it in yourself to give me a bit more of your patience so that i can make it up to you in ways only i can think of. 
+
+<br> <br>
+
+You may not even know it but you've actually changed my perspective on life and how i act in it. You've taught me morals, gave me advice, made me experience how it actually feels when the woman loves the man more, and how are you still putting up with me? I really don't know but you're patience is something else... I'm so grateful for you. Speaking my mind through mouth isn't a strength of mine but — through text it feels like i can express my feelings about you more. And — in the end, i really hope it'll still be us against life. 
+              
+            </p>
+        </div>
+        
+        <button id="nextBtn" onclick="goToPage2()">Next Page ➡️</button>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div id="page2">
+        <div class="page2-content">
+            <p>
+                I'm also so grateful to tita and tito for allowing me to pursue you and the warmth when they treated me like their very own son. I'm so lucky to be treated like this by you and your family jo.
+                <br><br>
+                We cant be sure of the future but i am sure of one thing. I want to pursue you and give you a life full of happiness and joy and — if i can't provide that for you in the future — i'm willing to keep on trying until i get it for you.
+
+                 <br><br>
+                
+-Love, Caleb.
+            </p>
+        </div>
+        <!-- CLOSE BUTTON -->
+        <button id="closeBtn" onclick="closeLetter()">❌ Close Letter</button>
+    </div>
+
+    <!-- MUSIC BUTTON - BOTTOM LEFT -->
+    <div class="music-container">
+        <audio id="music" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        
+        <button id="musicBtn" onclick="playMusic()">🎵 Play Double Take - Dhruv</button>
+    </div>
+
+    <!-- FAVORITES SECTION -->
+    <div id="favorites">
+        <h2 class="floating-title">Things I Love About You ✨</h2>
+
+        <div class="float-item item1">Your Hazel Brown Eyes</div>
+        <div class="float-item item2">Your Mood Swings</div>
+        <div class="float-item item3">Your Patience With Me</div>
+        <div class="float-item item4">The Way You Love Me </div>
+        <div class="float-item item5">Everything About You And More!:)</div>
+    </div>
+
+</div>
+
+<script>
+window.onload = function() {
+    setTimeout(() => {
+        document.getElementById("loader").style.opacity = "0";
+        setTimeout(() => {
+            document.getElementById("loader").style.display = "none";
+            document.getElementById("main").style.display = "block";
+        }, 800);
+    }, 2000); 
+} 
+
+function unlock() {
+    const password = document.getElementById("password").value;
+
+    if (password === "october 28 2023") {
+        document.querySelector(".heart-lock").textContent = "💟";
+        document.getElementById("message").textContent = "unlocked";
+
+        document.getElementById("main").style.background = "#C8A2C8";
+
+        setTimeout(() => {
+            document.getElementById("lockScreen").style.opacity = "0";
+            setTimeout(() => {
+                document.getElementById("lockScreen").style.display = "none";
+                document.getElementById("letterScreen").style.display = "block";
+                document.getElementById("letterScreen").style.opacity = "1";
+            }, 800);
+        }, 800);
+
+    } else {
+        document.getElementById("message").textContent = "wrong password";
+    }
+}
+
+function openLetter() {
+    document.querySelector(".jo-content").style.display = "block";
+    setTimeout(() => {
+        document.getElementById("nextBtn").style.display = "inline-block";
+    }, 500);
+}
+
+function goToPage2() {
+    document.getElementById("letterScreen").style.opacity = "0";
+    setTimeout(() => {
+        document.getElementById("letterScreen").style.display = "none";
+        document.getElementById("page2").style.display = "block";
+        setTimeout(() => {
+            document.getElementById("page2").style.opacity = "1";
+        }, 100);
+    }, 1000);
+}
+
+// CLOSE FUNCTION - GOES TO FLOATING THINGS
+function closeLetter() {
+    document.getElementById("page2").style.opacity = "0";
+    setTimeout(() => {
+        document.getElementById("page2").style.display = "none";
+        document.getElementById("favorites").style.display = "block";
+        setTimeout(() => {
+            document.getElementById("favorites").style.opacity = "1";
+        }, 100);
+    }, 1000);
+}
+
+
+</script>
+
+</body>
+</html>
